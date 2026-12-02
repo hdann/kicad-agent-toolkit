@@ -1,0 +1,15 @@
+:root{color-scheme:dark;font-family:Inter,system-ui,sans-serif;background:#101719;color:#edf5ef}
+*{box-sizing:border-box}body{max-width:1160px;margin:auto;padding:3rem 1.4rem}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:2rem}
+h1{font-size:clamp(2.4rem,6vw,4rem);margin:0;letter-spacing:-.05em}h2{margin-top:0}h3{margin-top:2rem;font-size:1rem}
+.eyebrow,#status{font:600 .82rem ui-monospace,monospace;color:#a4f5be;letter-spacing:.08em}
+#status{border:1px solid #496355;border-radius:2rem;padding:.6rem .9rem}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:1rem;align-items:start}
+.panel{border:1px solid #344742;background:#182326;padding:1.3rem;border-radius:1rem}
+#conversation{min-height:10rem;max-height:48vh;overflow:auto;padding:0 .3rem;margin-bottom:1rem}
+article{border-left:2px solid #84e0a0;padding:.2rem .8rem;margin-bottom:.8rem}article p{white-space:pre-wrap;margin:.4rem 0}
+label{display:block;margin-bottom:.5rem;font-weight:600}textarea{width:100%;resize:vertical;padding:.8rem;border:1px solid #557267;border-radius:.6rem;background:#101719;color:inherit;font:inherit}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.75rem}button{padding:.7rem .95rem;border:1px solid #557267;border-radius:.55rem;background:#97e9ad;color:#102218;font-weight:700;cursor:pointer}button+button{background:#253431;color:#edf5ef}button:disabled{opacity:.5;cursor:default}
+#project,li{font-family:ui-monospace,monospace;overflow-wrap:anywhere;color:#bfcec6}#error{color:#ffaea5}
+@media(max-width:700px){main{grid-template-columns:1fr}body{padding-top:1.5rem}}
+[hidden]{display:none !important}a{color:#a4f5be}

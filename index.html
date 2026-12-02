@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="toolkit-session" content="__SESSION_TOKEN__">
+  <title>KiCad Agent Studio</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header><div><p class="eyebrow">WORKSPACE / KICAD</p><h1>Agent Studio</h1></div><span id="status" role="status">Đang kết nối</span></header>
+  <section class="panel" id="launcher" hidden>
+    <h2>Mở phiên thiết kế trên máy bạn</h2>
+    <p>Chạy <code>node app.mjs</code> từ thư mục toolkit, rồi mở Agent Studio.</p>
+    <p><a href="http://127.0.0.1:8765/">Mở Agent Studio</a> · <a href="https://github.com/hdann/kicad-agent-toolkit#agent-studio">Hướng dẫn cài đặt</a></p>
+  </section>
+  <main id="studio" hidden>
+    <section class="panel">
+      <h2>Phiên thiết kế</h2>
+      <div id="conversation" role="log" aria-live="polite"><p>Nhập linh kiện, nguồn và nguyên lý mạch để bắt đầu.</p></div>
+      <form id="composer">
+        <label for="prompt">Yêu cầu cho agent</label>
+        <textarea id="prompt" required maxlength="15000" rows="5" placeholder="Ví dụ: Dựng sơ đồ khối cho mạch hẹn giờ NE555, nguồn 5 V, có nút nhấn và LED báo."></textarea>
+        <div class="actions">
+          <button id="send">Gửi yêu cầu</button>
+          <button type="button" id="stop" disabled>Dừng lượt chạy</button>
+        </div>
+        <p id="error" role="alert"></p>
+      </form>
+    </section>
+    <aside class="panel">
+      <h2>Đầu ra dự án</h2>
+      <p id="project"></p>
+      <ul id="files"></ul>
+      <h3>Mặc định khi thiết kế PCB</h3>
+      <p>Một lớp đồng · Linh kiện cắm · Đi dây thủ công</p>
+    </aside>
+  </main>
+</body>
+</html>
