@@ -2,22 +2,7 @@
 
 Bộ hướng dẫn và lệnh PowerShell cho agent làm việc với dự án KiCad. Đọc [AGENTS.md](AGENTS.md) để đi từ phần cứng và nguyên lý mạch đến schematic, bố trí linh kiện, đi dây và bàn giao. CLI kiểm tra các tệp KiCad đã lưu.
 
-## Agent Studio
-
-Agent Studio cho phép giao việc, trả lời agent, dừng lượt đang chạy và xem danh sách đầu ra trong trình duyệt. Cần Node.js 22+, Codex CLI đã đăng nhập và KiCad 10 để chạy ERC. Nếu bạn đã cấu hình KiCad MCP trong Codex, phiên do Studio khởi chạy dùng cấu hình Codex của máy.
-
-```powershell
-codex login status
-node app.mjs
-```
-
-Mở [Agent Studio cục bộ](http://127.0.0.1:8765/) khi tiến trình đang chạy. Gửi yêu cầu dựng sơ đồ khối, bổ sung thông tin nếu agent hỏi, rồi yêu cầu tạo schematic và chạy ERC. Thư mục phiên nằm dưới `.projects/` và được hiển thị trên giao diện. Mở các file thiết kế ở đó bằng KiCad. Mỗi lần khởi động tạo một thư mục phiên mới. Các file của phiên trước vẫn có thể mở trên máy.
-
-Studio mặc định dùng `gpt-6.1-terra`. Nếu tài khoản Codex của bạn dùng model khác, đặt biến môi trường `KICAD_STUDIO_MODEL` thành tên model được tài khoản hỗ trợ trước khi chạy.
-
-GitHub Pages có thể phục vụ trang mở Studio và hướng dẫn. Phiên làm việc chạy qua trang loopback do máy bạn phục vụ, với Codex chạy trong chế độ workspace-write. Phiên dùng đăng nhập và nhà cung cấp mô hình đã cấu hình trong Codex.
-
-## Chạy CLI trên Windows
+## Chạy trên Windows
 
 Cài PowerShell 7.2 trở lên và KiCad 10. Mở PowerShell tại thư mục repo rồi chạy:
 
