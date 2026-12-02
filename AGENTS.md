@@ -4,6 +4,12 @@
 
 ## Bắt đầu nhanh
 
+### Mặc định cho mạch mới
+
+Khi người dùng chưa chỉ định công nghệ PCB, ưu tiên **bo một lớp đồng, linh kiện xuyên lỗ (THT) và đi dây thủ công**. Với bo linh kiện cắm thông thường, đặt linh kiện trên mặt trên và đi dây trên mặt đồng dưới (`B.Cu`). Ưu tiên package dễ hàn tay nếu phù hợp với chức năng và mã linh kiện đã chốt. Giữ nguyên công nghệ của dự án có sẵn trừ khi người dùng yêu cầu chuyển đổi.
+
+Đặt và xoay linh kiện để giảm giao cắt trước khi đi dây. Nếu còn giao cắt, cân nhắc jumper dây hoặc điện trở 0 Ω dạng cắm. Thể hiện jumper trong schematic, PCB và BOM. Kiểm tra các đường đồng đều nằm trên mặt đã chọn và đối chiếu cấu hình xuất với nhà gia công. Nếu yêu cầu điện, cơ khí hoặc linh kiện bắt buộc cần công nghệ khác, giải thích lý do trước khi đổi phương án.
+
 | Nhiệm vụ | Điểm bắt đầu | Kết quả cần bàn giao |
 |---|---|---|
 | Thiết kế mới từ danh sách phần cứng và nguyên lý mạch | Mục 0. Dựng sơ đồ khối, xác định giao tiếp và chuyển sang schematic KiCad. | Sơ đồ khối, bộ schematic mở được, báo cáo ERC và các giả định còn mở. |
@@ -156,6 +162,8 @@ Trong KiCad, width và kích thước via trong net class chủ yếu là giá t
 Xem ratsnest để phát hiện thứ tự chân hoặc hướng linh kiện gây giao chéo. Thử di chuyển **cả khối có liên hệ** trước khi thêm lớp hoặc ép router. Với QFN/BGA, xác nhận khả năng fan-out, cấu trúc via và khả năng lắp của fab trước khi khóa placement. Các hình layout trong datasheet áp dụng theo topology và package tương ứng. [Ví dụ TI về layout nguồn](https://www.ti.com/lit/ds/symlink/lm5160.pdf) · [TI về layout tín hiệu tốc độ cao](https://www.ti.com/lit/an/spraar7j/spraar7j.pdf)
 
 ## 7. Đi dây tay và autorouting
+
+Với bo một lớp đồng mặc định, dùng router tương tác hoặc đặt track thủ công trên mặt đồng đã chọn. Áp dụng các bước Freerouting bên dưới khi người dùng yêu cầu autorouting hoặc chọn một phương án thiết kế khác phù hợp với router.
 
 1. **Chốt mặt tham chiếu trước.** Dành đường hồi liên tục cho tín hiệu có cạnh nhanh. Tránh vượt khe hoặc phần khuyết plane. Khi chuyển lớp, kiểm mặt tham chiếu trước và sau via. Đặt via mass hồi gần via tín hiệu khi hai mặt tham chiếu là GND. Khi tham chiếu đổi giữa các rail, thiết kế đường hồi thích hợp theo hướng dẫn giao tiếp.
 2. **Đi các net bị ràng buộc trước.** Xử lý vòng nguồn xung, đường sense/Kelvin, crystal, RF, differential pair và bus có ngân sách timing theo đặc điểm bo. Với cặp vi sai, giữ geometry theo lớp, hạn chế stub và bất đối xứng. Kiểm skew theo ngân sách của interface. Chỉ thêm meander khi có thiếu hụt timing cụ thể. Với rail dòng lớn, kiểm neck-down, via chuyển lớp, đường hồi và tản nhiệt. Refill plane rồi xem phần đồng thực còn lại.
