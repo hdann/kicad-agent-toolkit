@@ -1,0 +1,20 @@
+{
+  "tools": [
+    {"name":"KiCad","version":"10.0.7","source":"https://www.kicad.org/download/","status":"tested"},
+    {"name":"KiCAD-MCP-Server","version":"v2.9.0","source":"https://github.com/mixelpixx/KiCAD-MCP-Server/releases/tag/v2.9.0","status":"reference"},
+    {"name":"ripgrep","command":"rg","version":"15.2.0","source":"https://github.com/BurntSushi/ripgrep/releases/tag/15.2.0","status":"tested separately"},
+    {"name":"just","command":"just","version":"1.59.0","source":"https://github.com/casey/just/releases/tag/1.59.0","status":"tested separately"},
+    {"name":"jq","command":"jq","version":"1.8.2","source":"https://github.com/jqlang/jq/releases/tag/jq-1.8.2","status":"tested separately"},
+    {"name":"Graphify","command":"graphify","version":"0.9.124","source":"https://pypi.org/project/graphifyy/0.9.124/","status":"CLI tested separately"},
+    {"name":"Universal Netlist","command":"universal-netlist","version":"1.16.1","source":"https://github.com/IntelligentElectron/universal-netlist/releases/tag/v1.16.1","status":"optional; Windows CLI tested on KiCad StickHub"},
+    {"name":"CircuitAgent Community Edition","version":"0.25.0","commit":"f367d28cf2d5ada974d8c6842a8224a484ef82d1","source":"https://github.com/mo9652962-ai/circuit-agent/tree/f367d28cf2d5ada974d8c6842a8224a484ef82d1","status":"optional; draft netlist and schematic export tested; sample ERC reported 34 findings"},
+    {"name":"Freerouting","version":null,"source":"https://github.com/freerouting/freerouting","status":"optional, unpinned"},
+    {"name":"Import-LIB-KiCad-Plugin","version":null,"source":"https://github.com/Steffen-W/Import-LIB-KiCad-Plugin","status":"optional, unpinned"},
+    {"name":"KiBot","version":null,"source":"https://github.com/INTI-CMNB/KiBot","status":"optional, unpinned"},
+    {"name":"KiKit","version":null,"source":"https://github.com/yaqwsx/KiKit","status":"optional, unpinned"},
+    {"name":"InteractiveHtmlBom","version":null,"source":"https://github.com/openscopeproject/InteractiveHtmlBom","status":"optional, unpinned"},
+    {"name":"SKiDL","version":null,"source":"https://github.com/devbisme/SKiDL","status":"optional, unpinned"},
+    {"name":"FreeCAD","version":null,"source":"https://github.com/FreeCAD/FreeCAD","status":"optional, unpinned"},
+    {"name":"ngspice","version":null,"source":"https://ngspice.sourceforge.io/","status":"optional, unpinned"}
+  ]
+}
